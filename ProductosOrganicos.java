@@ -7,7 +7,7 @@ public class ProductosOrganicos extends Productos{
     }
 
     public ProductosOrganicos(int id, String nombre, double precio, int cantidadEnStock, int calidadProducto) {
-        super(calidadProducto, nombre, precio, cantidadEnStock);
+        super(id, nombre, precio, cantidadEnStock);
         this.calidadProducto = calidadProducto;
     }
 
@@ -27,11 +27,11 @@ public class ProductosOrganicos extends Productos{
                 texto = "Los usuarios le dan 1 de calidad. Dicen que no lo recomiendan.";
                 break;
         
-            case 2:
+            case 3:
                 texto = "Los usuarios confiesan que el prodcuto es de 3 de calidad.";
                 break;
 
-            case 3:
+            case 5:
                 texto = "Los usuarios lo claifican con 5. Lo recomiendan.";
                 break;
             

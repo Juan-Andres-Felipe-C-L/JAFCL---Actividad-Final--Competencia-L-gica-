@@ -56,8 +56,13 @@ public class Menú {
                             System.out.println("-Escriba la calificación, en números, de calidad que han comentado los usuarios acerca del producto: ");
                             System.out.print("(1 = malo, 3 = regular , 5 = buen producto): ");
                             int calidad = sc.nextInt();
+                            while (calidad != 1 && calidad != 3 && calidad != 5) {
+                                System.out.println("\nDATO INVALIDO.");
+                                System.out.print("Por favor, ingrese: '1' para malo, '2' para regular o '3' para buen producto: ");
+                                calidad = sc.nextInt();
+                            }
                             Productos productoOR = new ProductosOrganicos(id, nombre, precio, cantidad, calidad);
-                            registro.setGestor(productoOR);                         
+                            registro.setGestor(productoOR);
                             System.out.println("\nEL PRODCUTO HA SIDO REGISTRADO SASTIFACTORIAMENTE.");
                         } else if (decision == 2) {
                             System.out.println("\nA continuación, ingrese la información del producto NO orgánico: ");
@@ -98,7 +103,7 @@ public class Menú {
                             registro.setGestor(productoNoOR);                            
                             System.out.println("\nEL PRODCUTO HA SIDO REGISTRADO SASTIFACTORIAMENTE."); 
                         }
-                        System.out.println("\nUsuario, ¿quiere hacer otro registro? Escriba '1' para sí, o 2 para 'no': ");
+                        System.out.print("\nUsuario, ¿quiere hacer otro registro? Escriba '1' para sí, o '2' para no: ");
                         int seguir = sc.nextInt();
                         while (seguir != 1 && seguir != 2) {
                             System.out.println("\nOPCIÓN INVALIDA.");
@@ -123,7 +128,7 @@ public class Menú {
                             System.out.println("-Nombre del producto: " + producto.getNombre() + ".");
                             System.out.println("-Precio del producto: $" + producto.getPrecio() + " COP.");
                             System.out.println("-Cantidad en Stock: " + producto.getCantidadEnStock() + ".");
-                            System.out.println("-Característica del producto: " + producto.caracteristica() + ".");
+                            System.out.println("-Característica del producto: " + producto.caracteristica());
                         }
                     }
                     break;
@@ -156,6 +161,7 @@ public class Menú {
                     } else {
                         System.out.println("\nUsuario, ¿qué producto desea eliminar?");
                         System.out.print("Escriba el ID con el se identifica al producto: ");
+                        sc.nextLine();
                         int id = sc.nextInt();
                         registro.eliminarProducto(id);
                     }

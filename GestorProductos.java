@@ -23,16 +23,16 @@ public class GestorProductos {
         int acumulador = 0;
         boolean valor = false;
         do {
-            if (registro.get(acumulador).getId() == id) {
+            if (acumulador == registro.size()) {
+                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO QUE TUVIERA EL NÚMERO DEL ID DIGITADO.");
+                valor = true;            
+            } else if (registro.get(acumulador).getId() == id) {
                 System.out.println("\nDATOS DEL PRODUCTO:");
                 System.out.println("-El ID del producto: " + registro.get(acumulador).getId() + ".");
                 System.out.println("-Nombre del producto: " + registro.get(acumulador).getNombre() + ".");
                 System.out.println("-Precio: $" + registro.get(acumulador).getPrecio() + " COP.");
                 System.out.println("-Cantidad en Stock: " + registro.get(acumulador).getCantidadEnStock() + ".");
                 System.out.println("-Característica: " + registro.get(acumulador).caracteristica() + ".");
-                valor = true;
-            } else if (acumulador == registro.size()) {
-                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO QUE TUVIERÁ EL NÚMERO DEL ID DIGITADO.");
                 valor = true;
             } else {
                 acumulador++;
@@ -44,7 +44,10 @@ public class GestorProductos {
         int acumulador = 0;
         boolean valor = false;
         do {
-            if (registro.get(acumulador).getId() == id) {
+            if (acumulador == registro.size()) {
+                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO QUE TUVIERÁ EL NÚMERO DEL ID DIGITADO.");
+                valor = true;
+            } else if (registro.get(acumulador).getId() == id) {
                 System.out.println("\nDATOS ACTUALES DEL PRODUCTO:");
                 System.out.println("-El ID del producto: " + registro.get(acumulador).getId() + ".");
                 System.out.println("-Nombre del producto: " + registro.get(acumulador).getNombre() + ".");
@@ -61,7 +64,7 @@ public class GestorProductos {
                     precio = sc.nextDouble();
                 }
                 registro.get(acumulador).setPrecio(precio);
-                System.out.println("-Actualización de cantidad en Stock (por favor ingresar números): ");
+                System.out.print("-Actualización de cantidad en Stock (por favor ingresar números): ");
                 int cantidad = sc.nextInt();
                 while (cantidad <= 0) {
                     System.out.println("\nDATO INVALIDO.");
@@ -71,9 +74,7 @@ public class GestorProductos {
                 registro.get(acumulador).setCantidadEnStock(cantidad);
                 System.out.println("\nSE HA REALIZADO EL CAMBIO EFECTIVAMENTE.");
                 valor = true;
-            } else if (acumulador == registro.size()) {
-                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO QUE TUVIERÁ EL NÚMERO DEL ID DIGITADO.");
-                valor = true;
+
             } else {
                 acumulador++;
             }
@@ -84,13 +85,16 @@ public class GestorProductos {
         int acumulador = 0;
         boolean valor = false;
         do {
-            if (registro.get(acumulador).getId() == id) {
+            if (acumulador == registro.size()) {
+                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO CON EL ID INGRESADO.");
+                valor = true;              
+            } else if (registro.get(acumulador).getId() == id) {
                 System.out.println("\nDATOS DEL PRODUCTO QUE SE QUIERE ELIMINAR:");
                 System.out.println("-El ID del producto: " + registro.get(acumulador).getId() + ".");
                 System.out.println("-Nombre del producto: " + registro.get(acumulador).getNombre() + ".");
-                System.out.print("\nUsuario, ¿está seguro de que quiere eleiminar este producto? (Escriba 'si' o 'no': ");
+                System.out.print("\nUsuario, ¿está seguro de que quiere eleiminar este producto? (Escriba 'si' o 'no'): ");
                 String decision = sc.nextLine();
-                while (!decision.equalsIgnoreCase("si") || !decision.equalsIgnoreCase("no")) {
+                while (!decision.equalsIgnoreCase("si") && !decision.equalsIgnoreCase("no")) {
                     System.out.println("\nHA INGRESADO UNA OPCIÓN INVALIDA.");
                     System.out.print("Por favor, escriba 'si' para continuar con el proceso de eliminar, o 'no' para cancelarlo: ");
                     decision = sc.nextLine();
@@ -102,10 +106,7 @@ public class GestorProductos {
                 } else if (decision.equalsIgnoreCase("no")) {
                     System.out.println("\nSE HA CANCELADO LA ELIMINACIÍON.");
                     valor = true;
-                }                
-            } else if (acumulador == registro.size()) {
-                System.out.println("\nNO SE ENCONTRÓ UN PRODUCTO CON EL ID INGRESADO.");
-                valor = true;
+                }
             } else {
                 acumulador++;
             }
