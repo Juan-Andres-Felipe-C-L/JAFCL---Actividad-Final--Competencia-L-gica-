@@ -24,15 +24,15 @@ public class ProductosOrganicos extends Productos{
         String texto = "";
         switch (calidadProducto) {
             case 1:
-                texto = "Los usuarios le dan ★ de calidad. Dicen que no lo recomiendan.";
+                texto = "Los usuarios le dan 1 de calidad. Dicen que no lo recomiendan.";
                 break;
         
             case 2:
-                texto = "Los usuarios confiesan que el prodcuto es de ★★★ de calidad.";
+                texto = "Los usuarios confiesan que el prodcuto es de 3 de calidad.";
                 break;
 
             case 3:
-                texto = "Los usuarios lo claifican con ★★★★★. Lo recomiendan.";
+                texto = "Los usuarios lo claifican con 5. Lo recomiendan.";
                 break;
             
         }

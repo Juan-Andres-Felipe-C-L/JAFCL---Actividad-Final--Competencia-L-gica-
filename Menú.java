@@ -27,8 +27,8 @@ public class Menú {
                         System.out.println("\nUsuario, ¿qué quiere ingresar: Un producto orgánico o uno tradicional?");
                         System.out.print("Escriba '1' para registrar uno orgánico, o '2' para uno tradicional: ");
                         decision = sc.nextInt();
-                        while (decision != 1 || decision != 2) {
-                            System.out.println("\nHa INGRESADO UNA OPCIÓN NO VALIDA.");
+                        while (decision != 1 && decision != 2) {
+                            System.out.println("\nHA INGRESADO UNA OPCIÓN NO VALIDA.");
                             System.out.print("Por favor, ingrese '1' para registrar un producto orgánico, o '2' para registrar uno normal: ");
                             decision = sc.nextInt();
                         }
@@ -80,9 +80,10 @@ public class Menú {
                                 System.out.print("Por favor, ingrese en un número mayor a 0 la cantidad del prodcuto en el stock: ");
                                 cantidad = sc.nextInt();
                             }
+                            sc.nextLine();
                             System.out.print("-Escriba si el producto tiene químicos conservantes (escriba 'si' o 'no'): ");
                             String respuesta = sc.nextLine();
-                            while (!respuesta.equalsIgnoreCase("si") || !respuesta.equalsIgnoreCase("no")) {
+                            while (!respuesta.equalsIgnoreCase("si") && !respuesta.equalsIgnoreCase("no")) {
                                 System.out.println("\nVALOR INGRESADO INVALIDO.");
                                 System.out.print("Por favor, escriba 'si', si el producto tiene conservantes, o 'no' si no tiene: ");
                                 respuesta = sc.nextLine();  
@@ -99,7 +100,7 @@ public class Menú {
                         }
                         System.out.println("\nUsuario, ¿quiere hacer otro registro? Escriba '1' para sí, o 2 para 'no': ");
                         int seguir = sc.nextInt();
-                        while (seguir != 1 || seguir != 2) {
+                        while (seguir != 1 && seguir != 2) {
                             System.out.println("\nOPCIÓN INVALIDA.");
                             System.out.print("Por favor, ingrese '1' para sí, o '2' para no: ");
                             seguir = sc.nextInt();
@@ -113,19 +114,51 @@ public class Menú {
                     break;
             
                 case 2:
-                    
+                    if (registro.getGestor().size() == 0) {
+                        System.out.println("\n---> NO SE PUEDE HACER LA CONSULTA, NO HAY PRODUCTOS REGISTRADOS EN EL SISTEMA AÚN.");
+                    } else {
+                        System.out.println("\nLA INFORMACIÓN DE LOS PRODUCTOS ES LA SIGUIENTE:");
+                        for (Productos producto : registro.getGestor()) {
+                            System.out.println("\n-ID del producto: " + producto.getId() + ".");
+                            System.out.println("-Nombre del producto: " + producto.getNombre() + ".");
+                            System.out.println("-Precio del producto: $" + producto.getPrecio() + " COP.");
+                            System.out.println("-Cantidad en Stock: " + producto.getCantidadEnStock() + ".");
+                            System.out.println("-Característica del producto: " + producto.caracteristica() + ".");
+                        }
+                    }
                     break;
 
                 case 3:
-                    
+                    if (registro.getGestor().size() == 0) {
+                        System.out.println("\n---> NO SE PUEDE HACER LA CONSULTA, NO HAY PRODUCTOS REGISTRADOS EN EL SISTEMA AÚN.");
+                    } else {
+                        System.out.println("\nUsuario, ¿qué producto desea consultar?");
+                        System.out.print("Escriba el ID con el se identifica al producto: ");
+                        int id = sc.nextInt();
+                        registro.buscarProducto(id); 
+                    }
                     break;
 
                 case 4:
-                    
+                    if (registro.getGestor().size() == 0) {
+                        System.out.println("\n---> NO SE PUEDE HACER LA CONSULTA, NO HAY PRODUCTOS REGISTRADOS EN EL SISTEMA AÚN.");
+                    } else {
+                        System.out.println("\nUsuario, ¿qué producto desea actualizar?");
+                        System.out.print("Escriba el ID con el se identifica al producto: ");
+                        int id = sc.nextInt();
+                        registro.actualizarProducto(id);; 
+                    }
                     break;
 
                 case 5:
-                    
+                    if (registro.getGestor().size() == 0) {
+                        System.out.println("\n---> NO SE PUEDE HACER LA CONSULTA, NO HAY PRODUCTOS REGISTRADOS EN EL SISTEMA AÚN.");
+                    } else {
+                        System.out.println("\nUsuario, ¿qué producto desea eliminar?");
+                        System.out.print("Escriba el ID con el se identifica al producto: ");
+                        int id = sc.nextInt();
+                        registro.eliminarProducto(id);
+                    }
                     break;
             }
         } while (opcion != 6);
